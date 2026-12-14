@@ -1,0 +1,37 @@
+functionsDirectory = "C:\\Users\\Han\\OneDrive\\Tài liệu\\ChatGPT\\Thương mại điện tử\\little-steps-admin-netlify\\netlify\\functions"
+functionsDirectoryOrigin = "config-v1"
+plugins = []
+headers = []
+redirects = []
+
+[build]
+publish = "C:\\Users\\Han\\OneDrive\\Tài liệu\\ChatGPT\\Thương mại điện tử\\little-steps-admin-netlify\\public"
+publishOrigin = "config"
+commandOrigin = "config"
+base = "C:\\Users\\Han\\OneDrive\\Tài liệu\\ChatGPT\\Thương mại điện tử\\little-steps-admin-netlify"
+command = "node build-catalog.mjs"
+functions = "C:\\Users\\Han\\OneDrive\\Tài liệu\\ChatGPT\\Thương mại điện tử\\little-steps-admin-netlify\\netlify\\functions"
+
+  [build.environment]
+  NODE_VERSION = "24"
+
+  [build.processing]
+
+    [build.processing.css]
+
+    [build.processing.html]
+
+    [build.processing.images]
+
+    [build.processing.js]
+
+  [build.services]
+
+[database]
+
+  [database.migrations]
+  path = "C:\\Users\\Han\\OneDrive\\Tài liệu\\ChatGPT\\Thương mại điện tử\\little-steps-admin-netlify\\netlify\\database\\migrations"
+
+[functions]
+
+  [functions."*"]

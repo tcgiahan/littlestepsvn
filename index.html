@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi" data-shop-server="true">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a34f7bfc-f4fb-46e5-ad8f-d5d34af5dac3
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Steps — Đồ chơi phát triển cùng bé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=admin-products-1">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#"><span class="ls-footprints" aria-hidden="true"><i></i><i></i></span> little<span>steps</span></a>
+    <nav><a href="#about">Về Little Steps</a><a href="#explore">Khám phá đồ chơi</a><a href="#cam-nang">Blog</a><a href="#khac-ten">Khắc tên</a><a href="#danh-gia">Đánh giá</a></nav>
+    <div class="header-actions">
+      <button class="cart" id="cartButton">Giỏ hàng <span id="cartCount">0</span></button>
+      <div id="authArea"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="promise section-wrap" id="about">
+      <div class="eyebrow">WHY LITTLE STEPS?</div><h2>Chọn đúng đồ chơi,<br><em>chạm đúng tiềm năng.</em></h2>
+            <div class="ls-about-intro">
+        <p>Little Steps giúp ba mẹ chọn đồ chơi cho bé từ 0 đến 5 tuổi theo độ tuổi và kỹ năng, kèm hướng dẫn để cả nhà bắt đầu chơi cùng nhau tại nhà.</p>
+        <a class="ls-about-cta" href="#explore">Tìm đồ chơi cho bé <span aria-hidden="true">→</span></a>
+        <p class="ls-about-hint">Bé thích khám phá màu sắc và chất liệu? Thử nhóm <b>Giác quan</b>. Nếu bé thích ghép hình hoặc tìm cặp, hãy xem nhóm <b>Tư duy logic</b> và <b>Trí nhớ</b>.</p>
+      </div>
+<div class="promise-grid">
+        <article><b>Meaningful Play <i class="hearts" aria-hidden="true">💕</i> Vui chơi có ý nghĩa</b><p>Mỗi sản phẩm và hoạt động đều hướng đến việc tạo ra trải nghiệm khám phá tích cực, thay vì chỉ mang tính giải trí thụ động.</p></article>
+        <article><b>Child-Centered <i class="hearts" aria-hidden="true">💕</i> Lấy trẻ làm trung tâm</b><p>Tôn trọng sự khác biệt về độ tuổi, sở thích và nhịp độ phát triển của mỗi trẻ.</p></article>
+        <article><b>Quality &amp; Safety <i class="hearts" aria-hidden="true">💕</i> Chất lượng và an toàn</b><p>Đề cao chất lượng sản phẩm, thông tin minh bạch và sự phù hợp với độ tuổi sử dụng.</p></article>
+        <article><b>Parental Empowerment <i class="hearts" aria-hidden="true">💕</i> Đồng hành cùng cha mẹ</b><p>Cung cấp thông tin và gợi ý thực tế để cha mẹ tự tin hơn khi lựa chọn đồ chơi và tham gia vào hoạt động vui chơi cùng con.</p></article>
+      </div>
+      <p class="safety-note">* Độ tuổi chỉ mang tính tham khảo. Ba mẹ luôn kiểm tra hướng dẫn và cảnh báo an toàn của từng sản phẩm, đặc biệt với trẻ dưới 3 tuổi.</p>
+                <section class="ls-about-steps" aria-labelledby="ls-about-steps-title">
+        <h3 id="ls-about-steps-title">Ba bước chọn đồ chơi cho bé</h3>
+        <ol>
+          <li><b>Chọn độ tuổi</b><p>Dùng bộ lọc để thu hẹp danh mục. Nếu bé dưới 1 tuổi, mở trang chi tiết để xem mốc tháng và đối chiếu cảnh báo trên nhãn.</p></li>
+          <li><b>Chọn hoạt động bé thích</b><p>Thử lọc theo kỹ năng như trí nhớ, vận động hay sáng tạo. Mô tả từng món cho biết bé sẽ cầm, xếp, ghép hoặc quan sát như thế nào.</p></li>
+          <li><b>Xem cách chơi trước khi chọn</b><p>Đọc một hoạt động mẫu và kiểm tra món đồ chơi có phù hợp với thời gian, chỗ chơi và cách ba mẹ muốn chơi cùng bé ở nhà hay không.</p></li>
+        </ol>
+      </section>
+<section class="ls-guide" aria-labelledby="ls-guide-title">
+        <h3 id="ls-guide-title">Cẩm nang chơi cùng bé</h3>
+        <div class="promise-grid">
+          <article>
+            <b>Chơi lật thẻ cùng bé</b>
+            <p>Bắt đầu với vài cặp hình quen thuộc. Ba mẹ và bé thay phiên lật hai thẻ, gọi tên hình và tìm cặp giống nhau.</p>
+            <a href="#product-10">Xem bộ Thẻ lật tìm bạn →</a>
+          </article>
+          <article>
+            <b>Cùng bé xếp nông trại</b>
+            <p>Bắt đầu với hai con vật. Thử đổi vị trí và hỏi bé con nào nên đứng dưới để cả nhóm đứng vững.</p>
+            <a href="#product-9">Xem Nông trại xếp tầng →</a>
+          </article>
+          <article>
+            <b>Cùng bé khám phá đồ chơi vải</b>
+            <p>Người lớn đưa khăn xúc giác vào tầm tay bé rồi dừng lại để bé tự chạm. Thử đổi mặt vải và gọi tên cảm giác như “mềm” hoặc “nhám” khi bé khám phá.</p>
+            <a href="#product-100">Xem khăn xúc giác →</a>
+          </article>
+          <article>
+            <b>Ghép hình từ hai miếng</b>
+            <p>Đặt hai miếng ghép có hình khác nhau cạnh bảng. Mời bé tìm ô vừa với một miếng. Nếu chưa khớp, chỉ đường viền rồi để bé tự thử xoay miếng ghép.</p>
+            <a href="#product-106">Xem bộ ghép hình vườn rau →</a>
+          </article>
+        </div>
+      <p><a href="#cam-nang">Xem tất cả bài cẩm nang →</a> · <a href="#danh-gia">Xem đánh giá →</a></p></section>
+    </section>
+
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">PLAY • LEARN • GROW</div>
+        <h1>Mỗi một món đồ chơi là <em>bước tiến nhỏ</em> trong hành trình phát triển của trẻ</h1>
+        <p>Chọn đồ chơi phù hợp với độ tuổi và điều ba mẹ muốn bé phát triển. Cùng bé lớn lên qua từng khoảnh khắc vui chơi!</p>
+        <a class="primary-btn" href="#explore">Tìm món quà cho bé <span>↗</span></a>
+        <div class="hero-note"><span>✿</span> Vui chơi có mục đích, lớn khôn mỗi ngày</div>
+      </div>
+      <div class="hero-art">
+        <div class="sun">✦</div>
+        <div class="blob"></div>
+        <div class="toy-stack">
+          <div class="rainbow"><i></i><i></i><i></i><i></i></div>
+          <div class="wood-block b1">A</div><div class="wood-block b2">B</div><div class="wood-block b3">C</div>
+          <div class="star-toy">★</div>
+        </div>
+        <div class="floating-tag tag-one">Học mà chơi ♡</div>
+        <div class="floating-tag tag-two">Made for little minds</div>
+      </div>
+    </section>
+
+    <section class="explore section-wrap" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow">FIND THEIR NEXT FAVORITE</div><h2>Khám phá theo cách của bé</h2></div>
+        <p>Mỗi em bé có một hành trình riêng.<br>Ba mẹ bắt đầu từ đâu hôm nay?</p>
+      </div>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="Tìm tên đồ chơi… (ví dụ: xếp hình, lục lạc)" autocomplete="off" aria-label="Tìm đồ chơi" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list">
+        <ul class="search-suggest" id="searchSuggest" role="listbox"></ul>
+      </div>
+      <!-- Hình chiếc nơ dùng chung cho voucher -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="bow" viewBox="0 0 60 72">
+          <g style="fill:var(--bow);stroke:var(--bow-line);stroke-width:1.8;stroke-linejoin:round">
+            <path d="M28 23C25 36 17 46 19 64L24 58L29 66C28 49 32 36 31 23Z"/>
+            <path d="M32 23C36 36 43 44 41 59L46 54L49 61C49 44 41 33 34 22Z"/>
+            <path d="M30 19C20 3 3 4 5 17C7 28 22 27 30 21Z"/>
+            <path d="M30 19C40 3 57 4 55 17C53 28 38 27 30 21Z"/>
+            <ellipse cx="30" cy="20" rx="5.5" ry="5"/>
+          </g>
+          <g style="fill:none;stroke:var(--bow-line);stroke-width:1.2;stroke-linecap:round;opacity:.7">
+            <path d="M10 13C16 13 22 16 27 19"/><path d="M50 13C44 13 38 16 33 19"/>
+          </g>
+        </symbol>
+      </svg>
+      <div class="voucher-row">
+        <div class="voucher"><div class="v-ticket">
+          <div class="v-stub"></div><div class="v-cut"></div>
+          <div class="v-main"><svg class="v-bow"><use href="#bow"/></svg><div class="v-text"><b>Giảm 8%</b><span>Tối đa 80.000đ cho đơn từ 500.000đ</span></div><button class="v-save" data-voucher="price8">Lưu</button></div>
+        </div></div>
+        <div class="voucher"><div class="v-ticket">
+          <div class="v-stub"></div><div class="v-cut"></div>
+          <div class="v-main"><svg class="v-bow"><use href="#bow"/></svg><div class="v-text"><b>Giảm 15%</b><span>Tối đa 150.000đ cho đơn từ 700.000đ</span></div><button class="v-save" data-voucher="price15">Lưu</button></div>
+        </div></div>
+        <div class="voucher ship"><div class="v-ticket">
+          <div class="v-stub"></div><div class="v-cut"></div>
+          <div class="v-main"><svg class="v-bow"><use href="#bow"/></svg><div class="v-text"><b>Giảm 30.000đ</b><span>Đơn từ 150.000đ</span></div><button class="v-save" data-voucher="ship30">Lưu</button></div>
+        </div></div>
+      </div>
+      <div class="filter-panel">
+        <div class="filter-group">
+          <div class="filter-title"><span class="step">01</span><div><b>Độ tuổi của bé</b><small>Chọn giai đoạn phát triển</small></div></div>
+          <div class="chip-row" id="ageFilters">
+            <button class="chip active" data-age="all">Tất cả</button>
+            <button class="chip" data-age="1">0–1 tuổi</button>
+            <button class="chip" data-age="2">1–2 tuổi</button>
+            <button class="chip" data-age="3">2–3 tuổi</button>
+            <button class="chip" data-age="4">4–5 tuổi</button>
+          </div>
+        </div>
+        <div class="filter-divider"></div>
+        <div class="filter-group">
+          <div class="filter-title"><span class="step pink">02</span><div><b>Loại đồ chơi ba mẹ muốn chọn</b><small>Kỹ năng cho bé</small></div></div>
+          <div class="chip-row" id="goalFilters">
+            <button class="chip goal-chip active" data-goal="all">Tất cả kỹ năng</button>
+            <button class="chip goal-chip" data-goal="memory">🧠 Trí nhớ</button>
+            <button class="chip goal-chip" data-goal="creative">🎨 Sáng tạo</button>
+            <button class="chip goal-chip" data-goal="logic">🧩 Tư duy logic</button>
+            <button class="chip goal-chip" data-goal="sensory">🌈 Giác quan</button>
+            <button class="chip goal-chip" data-goal="motor">🤲 Vận động</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="ls-price-filter">Khoảng giá <select id="lsPrice"><option value="all">Tất cả</option><option value="low">Dưới 200.000đ</option><option value="mid">200.000đ đến dưới 350.000đ</option><option value="high">Từ 350.000đ</option></select></label><div class="results-head"><div><h3>Gợi ý dành cho bé <span>✧</span></h3><p id="resultText">Những món đồ chơi được chọn lọc cho hành trình lớn khôn.</p></div><span class="result-count" id="resultCount">4 sản phẩm</span></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Các trang mua hàng: nội dung do script.js tạo -->
+        <section class="shop-page ls-blog" id="cam-nang" hidden aria-labelledby="ls-blog-title">
+      <div class="ls-blog-wrap">
+        <header class="ls-blog-header">
+          <h1 id="ls-blog-title">Blog Little Steps</h1>
+          <p>Những trò chơi ngắn ba mẹ có thể thử cùng bé tại nhà.</p>
+        </header>
+        <div class="ls-blog-grid">
+          <article class="ls-blog-card">
+            <img src="images/the-lat-tim-ban.png" alt="Bộ Thẻ lật tìm bạn" loading="lazy" width="480" height="240">
+            <div class="ls-blog-copy">
+              <h2>Chơi lật thẻ cùng bé trong 5 phút</h2>
+              <p>Một vài cặp hình quen thuộc là đủ để bắt đầu trò chơi luân phiên và ghi nhớ vị trí.</p>
+              <details>
+                <summary>Đọc bài viết</summary>
+                <div class="ls-blog-body">
+                  <p>Chọn hai hoặc ba cặp thẻ và trải ngửa trên bàn thấp. Cùng bé gọi tên từng hình, rồi cho bé tìm hai thẻ giống nhau trước khi đổi sang cách chơi úp thẻ.</p>
+                  <h3>Lật hai thẻ mỗi lượt</h3>
+                  <p>Ba mẹ làm mẫu một lượt rồi mời bé thử. Khi hai hình khác nhau, cùng nói tên hình và úp lại đúng chỗ. Ở lượt sau, có thể gợi nhẹ bằng câu hỏi “Lúc nãy mình thấy bạn thỏ ở hàng nào?”. Hãy cho bé thời gian nhìn và tự chỉ vị trí.</p>
+                  <h3>Đổi cách chơi theo hứng thú của bé</h3>
+                  <p>Nếu bé muốn dừng giữa chừng, lấy một hình bé thích để kể một câu chuyện ngắn. Khi bé quen với cách chơi, thêm một cặp thẻ để cả nhà thử nhớ nhiều vị trí hơn.</p>
+                  <a href="#product-10">Xem bộ Thẻ lật tìm bạn →</a>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article class="ls-blog-card">
+            <img src="images/nong-trai-xep-tang.png" alt="Bộ Nông trại xếp tầng" loading="lazy" width="480" height="240">
+            <div class="ls-blog-copy">
+              <h2>Cùng bé xếp một nông trại nhỏ</h2>
+              <p>Thử đặt, đổi chỗ và quan sát để tìm cách giữ các con vật đứng vững.</p>
+              <details>
+                <summary>Đọc bài viết</summary>
+                <div class="ls-blog-body">
+                  <p>Dọn một khoảng phẳng trên bàn hoặc sàn và chọn hai con vật có hình dáng khác nhau. Mời bé đoán con nào nên đứng dưới, sau đó để bé thử đặt con còn lại lên trên.</p>
+                  <h3>Thay một vị trí mỗi lần</h3>
+                  <p>Nếu chồng đồ chơi đổ, hỏi bé muốn đổi con ở trên hay con ở dưới. Thử lại rồi cùng quan sát khác biệt. Việc đổi từng chỗ giúp bé dễ nhận ra lựa chọn nào khiến chồng đứng vững hơn.</p>
+                  <h3>Chuyển sang trò nhập vai</h3>
+                  <p>Khi bé muốn nghỉ xếp, đặt các con vật thành một hàng và để bé chọn đường về chuồng hoặc kể hôm nay từng con đã làm gì. Trước khi chơi, ba mẹ kiểm tra độ tuổi và cảnh báo trên bao bì của đúng bộ đồ chơi.</p>
+                  <a href="#product-9">Xem bộ Nông trại xếp tầng →</a>
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="shop-page ls-engraving" id="khac-ten" hidden aria-labelledby="ls-engraving-title">
+      <div class="ls-engraving-wrap">
+        <header class="ls-engraving-hero">
+          <h1 id="ls-engraving-title">Khắc tên lên món quà của bé</h1>
+          <p>Một cái tên trên đế tháp hoặc nắp hộp có thể biến món đồ chơi thành kỷ niệm riêng của bé.</p>
+          <a class="btn-solid" href="#explore">Chọn đồ chơi để khắc tên →</a>
+        </header>
+        <section class="ls-gift-preview" aria-labelledby="ls-gift-preview-title">
+          <div class="ls-gift-preview-copy">
+            <h2 id="ls-gift-preview-title">Thử khắc tên lên quà tặng</h2>
+            <p>Nhập tên bé để xem tên hiện ngay trên thẻ gỗ của hộp quà.</p>
+            <form id="lsGiftPreviewForm">
+              <label for="lsGiftPreviewInput">Tên bé</label>
+              <input id="lsGiftPreviewInput" type="text" maxlength="18" placeholder="Ví dụ Bảo An" autocomplete="off">
+              <button class="btn-solid" type="submit">Chọn đồ chơi cho hộp quà →</button>
+            </form>
+            <small>Mẫu xem trước vị trí và kiểu chữ trên thẻ quà.</small>
+          </div>
+          <figure class="ls-gift-preview-image">
+            <img src="images/hop-qua-tron-1-tuoi.png" alt="Hộp quà Little Steps thắt nơ vàng" width="480" height="480">
+            <figcaption class="ls-gift-name" id="lsGiftPreviewName">Tên bé</figcaption>
+          </figure>
+        </section>
+        <h2>Ba mẫu khắc tên</h2>
+        <p class="ls-engraving-note">Ảnh minh họa tạo bằng AI. Vị trí, kiểu chữ và màu nét khắc có thể khác tùy sản phẩm và chất liệu.</p>
+        <div class="ls-engraving-gallery">
+          <figure>
+            <img src="images/khac-ten-thap.png" alt="Tháp xếp vòng pastel có tên AN khắc trên đế gỗ" width="640" height="480" loading="lazy">
+            <figcaption><h3>Tháp xếp vòng</h3><p>Mẫu tên <b>AN</b> ở mặt trước của đế.</p><a href="#product-14">Xem tháp xếp vòng →</a></figcaption>
+          </figure>
+          <figure>
+            <img src="images/khac-ten-the.png" alt="Hộp gỗ đựng thẻ lật với tên MIA khắc trên nắp" width="640" height="480" loading="lazy">
+            <figcaption><h3>Hộp thẻ lật</h3><p>Mẫu tên <b>MIA</b> ở giữa nắp hộp gỗ.</p><a href="#product-10">Xem bộ Thẻ lật tìm bạn →</a></figcaption>
+          </figure>
+          <figure>
+            <img src="images/khac-ten-nong-trai.png" alt="Bộ con vật xếp tầng có tên BON khắc trên khay gỗ" width="640" height="480" loading="lazy">
+            <figcaption><h3>Nông trại xếp tầng</h3><p>Mẫu tên <b>BON</b> ở cạnh khay gỗ.</p><a href="#product-9">Xem bộ nông trại →</a></figcaption>
+          </figure>
+        </div>
+        <article class="ls-engraving-info">
+          <h2>Tên được khắc lên gỗ như thế nào?</h2>
+          <p>Little Steps đề xuất dùng <strong>khắc laser</strong> trên bề mặt gỗ phù hợp. Máy đi theo đường chữ đã thiết kế để tạo nét ngay trên bề mặt. Màu và độ rõ của nét có thể thay đổi theo vân gỗ và lớp hoàn thiện.</p>
+          <p>Tùy hình dáng món đồ, tên có thể nằm trên đế, mặt hộp hoặc khay gỗ. Các ảnh phía trên cho thấy cách bố trí tên trên từng loại bề mặt.</p>
+          <h3>Cách thêm tên khi đặt hàng</h3>
+          <ol><li>Mở chi tiết món đồ chơi rồi chọn <b>Khắc tên</b>.</li><li>Nhập đúng tên bé, kiểm tra dấu tiếng Việt và chính tả.</li><li>Xem lại tên và phụ phí trong giỏ trước khi đặt hàng.</li></ol>
+        </article>
+      </div>
+    </section>
+<section class="shop-page" id="danh-gia" hidden></section><section class="shop-page" id="quan-ly-don" hidden></section><section class="shop-page" id="don-hang" hidden></section>    <section class="shop-page ls-warranty" id="bao-hanh" hidden aria-labelledby="ls-warranty-title">
+      <div class="box pd-section">
+        <h2 id="ls-warranty-title">Chính sách bảo hành</h2>
+        <p>Phần dưới đây là quy trình tiếp nhận dự kiến của Little Steps. Thời hạn, phạm vi và điều kiện bảo hành sẽ được công bố theo từng sản phẩm trước khi bán.</p>
+        <h3>Khi nào nên liên hệ?</h3>
+        <p>Hãy liên hệ khi sản phẩm có dấu hiệu lỗi trong quá trình sử dụng theo hướng dẫn. Nếu phát hiện thiếu chi tiết, giao nhầm hàng hoặc hư hỏng lúc mở kiện, gửi thông tin để Little Steps kiểm tra và hướng dẫn xử lý theo tình trạng đơn.</p>
+        <h3>Gửi yêu cầu như thế nào?</h3>
+        <ol>
+          <li>Mở <a href="#don-hang">Đơn hàng của tôi</a> để lấy mã đơn, hoặc dùng thông tin xác nhận mua hàng.</li>
+          <li>Qua kênh bán hàng đã dùng để đặt mua, gửi mã đơn, tên sản phẩm và mô tả lỗi. Nếu có thể, đính kèm ảnh hoặc video cho thấy tình trạng của món đồ chơi.</li>
+          <li>Little Steps sẽ xác nhận đã tiếp nhận và hướng dẫn bước tiếp theo. Nếu cần gửi sản phẩm để kiểm tra, cửa hàng sẽ thông báo cách bàn giao, thời gian dự kiến và phương án xử lý áp dụng cho đơn.</li>
+        </ol>
+        <h3>Nếu đồ chơi có dấu hiệu mất an toàn</h3>
+        <p>Ngừng cho bé sử dụng ngay nếu đồ chơi bị vỡ, có cạnh sắc, lộ phần ruột hoặc có chi tiết rời. Cất sản phẩm ngoài tầm tay trẻ và gửi ảnh tình trạng cho cửa hàng.</p>
+      </div>
+    </section>
+    <section class="shop-page" id="product" hidden></section>
+    <section class="shop-page" id="cart" hidden></section>
+    <section class="shop-page" id="checkout" hidden></section>
+    <section class="shop-page" id="login" hidden></section>
+  </main>
+  <footer class="ls-footer">
+  <div class="ls-footer-grid">
+    <div class="ls-footer-brand">
+      <a class="logo" href="#"><span class="ls-footprints" aria-hidden="true"><i></i><i></i></span> little<span>steps</span></a>
+      <p>Chọn đồ chơi vừa với lứa tuổi, tìm thêm cách chơi cùng bé mỗi ngày.</p>
+      <div id="lsContact" aria-label="Các kênh liên hệ"></div>
+    </div>
+    <div class="ls-footer-column">
+      <h2>Khám phá Little Steps</h2>
+      <a href="#">Trang chủ</a><a href="#explore">Khám phá đồ chơi</a><a href="#cam-nang">Cẩm nang chơi cùng bé</a><a href="#khac-ten">Mẫu khắc tên</a><a href="#danh-gia">Đánh giá sản phẩm</a><a href="#about">Về Little Steps</a>
+    </div>
+    <div class="ls-footer-column">
+      <h2>Hỗ trợ mua hàng</h2>
+      <a href="#cart">Giỏ hàng</a><a href="#login">Đăng nhập hoặc đăng ký</a><a href="#don-hang">Đơn hàng của tôi</a><a href="#bao-hanh">Chính sách bảo hành</a><button type="button" class="link-btn" data-ls-policy>Chính sách bảo mật</button>
+    </div>
+  </div>
+  <small class="ls-footer-copy">© 2026 Little Steps Toys</small>
+</footer>
+  <!-- Pop-up hỏi khắc tên -->
+  <div class="modal-overlay" id="engraveAskModal" role="dialog" aria-modal="true" aria-labelledby="engraveAskTitle">
+    <div class="modal-box">
+      <button class="modal-x" data-close-modal aria-label="Đóng">×</button>
+      <div class="modal-icon">🎁</div>
+      <h3 id="engraveAskTitle">Ba mẹ có muốn khắc tên bé không?</h3>
+      <p><b id="engraveAskProduct"></b><br>Khắc tên chỉ thêm 30.000đ cho mỗi món.</p>
+      <div class="modal-actions"><button class="modal-btn ghost" id="engraveNo">Không</button><button class="modal-btn" id="engraveYes">Có</button></div>
+    </div>
+  </div>
+  <!-- Pop-up nhập tên bé -->
+  <div class="modal-overlay" id="engraveNameModal" role="dialog" aria-modal="true" aria-labelledby="engraveNameTitle">
+    <div class="modal-box">
+      <button class="modal-x" data-close-modal aria-label="Đóng">×</button>
+      <h3 id="engraveNameTitle">Tên của bé</h3>
+      <input id="engraveNameInput" maxlength="18" placeholder="Ví dụ: Bảo An" autocomplete="off">
+      <div class="modal-actions"><button class="modal-btn" id="engraveOk">Oke</button></div>
+    </div>
+  </div>
+  <!-- Hộp quà cho bé: giấy gói, khắc tên, thiệp (nội dung do script.js tạo) -->
+  <div class="modal-overlay" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+    <div class="modal-box wide gm-box">
+      <button class="modal-x" data-close-modal aria-label="Đóng">×</button>
+      <h3 id="gmTitle">🎁 Tuỳ chỉnh hộp quà</h3>
+      <div id="gmBody"></div>
+      <div class="modal-actions"><button class="modal-btn ghost" id="gmBack">Trở lại</button><button class="modal-btn" id="gmOk">Thêm vào giỏ hàng</button></div>
+    </div>
+  </div>
+  <!-- Chọn voucher ở trang thanh toán -->
+  <div class="modal-overlay" id="voucherModal" role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+    <div class="modal-box wide vm-box">
+      <button class="modal-x" data-close-modal aria-label="Đóng">×</button>
+      <h3 id="vmTitle">Chọn Voucher Little Steps</h3>
+      <p class="vm-hint">Mỗi đơn dùng tối đa 1 voucher giảm giá và 1 voucher vận chuyển.</p>
+      <div id="vmBody"></div>
+      <div class="modal-actions"><button class="modal-btn ghost" id="vmBack">Trở lại</button><button class="modal-btn" id="vmOk">Xác nhận</button></div>
+    </div>
+  </div>
+  <!-- Chính sách bảo mật: phải cuộn đọc hết mới bấm Đồng ý được -->
+  <div class="modal-overlay" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+    <div class="modal-box wide policy-box">
+      <button class="modal-x" data-close-modal aria-label="Đóng">×</button>
+      <h3 id="policyTitle">Chính sách bảo mật thông tin &amp; Quyền riêng tư</h3>
+      <p class="policy-status" id="policyStatus">Chưa đọc hết</p>
+      <div class="policy-body" id="policyBody" tabindex="0">
+        <!-- ⚠️ NỘI DUNG MẪU - thay bằng chính sách thật của Little Steps -->
+        <h4>1. Thông tin Little Steps thu thập</h4>
+        <p>Khi ba mẹ đăng ký và mua hàng, Little Steps thu thập: số điện thoại, họ tên, địa chỉ nhận hàng và lịch sử đơn hàng. Little Steps không thu thập thông tin thẻ ngân hàng của ba mẹ.</p>
+        <h4>2. Mục đích sử dụng</h4>
+        <p>Thông tin được dùng để xác nhận tài khoản, xử lý và giao đơn hàng, chăm sóc khách hàng, gửi ưu đãi phù hợp với độ tuổi của bé (khi ba mẹ đồng ý nhận).</p>
+        <h4>3. Bảo mật thông tin</h4>
+        <p>Little Steps áp dụng các biện pháp kỹ thuật và quản lý phù hợp để bảo vệ thông tin của ba mẹ, chỉ nhân viên có nhiệm vụ mới được truy cập.</p>
+        <h4>4. Chia sẻ thông tin</h4>
+        <p>Little Steps không bán thông tin của ba mẹ. Thông tin chỉ được chia sẻ cho đơn vị vận chuyển để giao hàng, hoặc theo yêu cầu của cơ quan nhà nước có thẩm quyền.</p>
+        <h4>5. Quyền của ba mẹ</h4>
+        <p>Ba mẹ có quyền xem, chỉnh sửa, yêu cầu xoá thông tin cá nhân hoặc ngừng nhận tin ưu đãi bất cứ lúc nào bằng cách liên hệ Little Steps.</p>
+        <h4>6. Thời gian lưu trữ</h4>
+        <p>Thông tin được lưu trong thời gian ba mẹ còn sử dụng tài khoản, hoặc theo thời hạn pháp luật quy định.</p>
+        <h4>7. Liên hệ</h4>
+        <p>Mọi thắc mắc về chính sách, ba mẹ vui lòng liên hệ bộ phận chăm sóc khách hàng của Little Steps.</p>
+      </div>
+      <p class="policy-hint" id="policyHint">▾ Cuộn xuống để đọc hết và đồng ý với điều khoản.</p>
+      <div class="modal-actions"><button class="modal-btn" id="policyOk" disabled>Đồng ý</button></div>
+    </div>
+  </div>
+  <!-- Thoát khi đang nhập mã xác thực -->
+  <div class="modal-overlay" id="leaveModal" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+    <div class="modal-box">
+      <h3 id="leaveTitle">Cân nhắc</h3>
+      <p>Mã xác thực đang được gửi đến số điện thoại <b id="leavePhone"></b>, ba mẹ có chắc muốn thoát khỏi trang này?</p>
+      <div class="modal-actions"><button class="modal-btn ghost" id="leaveStay">Ở lại</button><button class="modal-btn" id="leaveOk">Xác nhận</button></div>
+    </div>
+  </div>
+  <!-- Đặt hàng thành công -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-box">
+      <button class="modal-x" data-close-modal aria-label="Đóng">×</button>
+      <div class="modal-icon">🎉</div>
+      <h3 id="successTitle">Đặt hàng thành công!</h3>
+      <p>Mã đơn hàng: <b id="successCode"></b><br>Tổng thanh toán: <b id="successTotal"></b><br>Phương thức: <b id="successPay"></b><br>Little Steps sẽ liên hệ xác nhận đơn sớm nhất 💗</p>
+      <div class="modal-actions"><button class="modal-btn" id="successOk">Tiếp tục mua sắm</button></div>
+    </div>
+  </div>
+  <!-- Mã QR thanh toán -->
+  <div class="modal-overlay" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-box">
+      <button class="modal-x" data-close-modal aria-label="Đóng">×</button>
+      <h3 id="qrTitle">Quét mã để thanh toán</h3>
+      <img class="qr-img" id="qrImage" alt="Mã QR thanh toán">
+      <p class="qr-info">Số tiền: <b id="qrAmount"></b><br>Nội dung chuyển khoản: <b id="qrNote"></b></p>
+      <div class="modal-actions"><button class="modal-btn ghost" id="qrBack">Quay lại</button><button class="modal-btn" id="qrDone">Đã thanh toán</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="products.js"></script>
+  <script src="shop-client.js?v=admin-products-1"></script><script src="additions.js?v=admin-products-1"></script><script src="script.js?v=admin-products-1"></script>
+  <button class="ls-chat-toggle" id="lsChatToggle" type="button" aria-expanded="false" aria-controls="lsChat">Hỏi Little Steps</button>
+  <section class="ls-chat" id="lsChat" hidden aria-labelledby="lsChatTitle">
+    <header><h2 id="lsChatTitle">Hỏi Little Steps</h2><button type="button" id="lsChatClose" aria-label="Đóng hộp chat">×</button></header>
+    <div class="ls-chat-log" id="lsChatLog" role="log" aria-live="polite"><p>Ba mẹ muốn hỏi về chọn đồ chơi, khắc tên hay xem lại đơn hàng?</p></div>
+    <div class="ls-chat-topics" aria-label="Câu hỏi thường gặp"><button type="button">Chọn đồ chơi thế nào?</button><button type="button">Phí khắc tên bao nhiêu?</button><button type="button">Xem đơn hàng ở đâu?</button></div>
+    <form id="lsChatForm">
+      <input id="lsChatInput" aria-label="Câu hỏi của bạn" placeholder="Nhập câu hỏi" maxlength="350" required>
+      <button type="submit">Gửi</button>
+    </form>
+    <small id="lsChatMode">Đang kiểm tra kết nối AI…</small>
+  </section>
+  <script src="chat.js?v=1"></script>
+</body>
+</html>
