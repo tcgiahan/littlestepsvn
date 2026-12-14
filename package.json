@@ -1,0 +1,12 @@
+{
+  "name": "little-steps-admin-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "pg": "^8.16.0"
+  }
+}
