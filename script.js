@@ -658,7 +658,7 @@ let auth={step:"phone",phone:"",read:false,agreed:false,code:"",sentAt:0,tries:0
 function renderAuthArea(){
  const u=currentUser();
  $("authArea").innerHTML=u?
-  `<div class="acct"><button type="button" class="acct-btn" data-acct aria-expanded="false">👤 ${escHtml(u.name.split(" ").pop())} ▾</button>
+  `<div class="acct"><button type="button" class="acct-btn" data-acct aria-expanded="false"><span aria-hidden="true">👤</span><span class="acct-name">${escHtml(u.name.split(" ").pop())}</span><span aria-hidden="true">▾</span></button>
    <div class="acct-menu" hidden><div class="acct-info"><b>${escHtml(u.name)}</b><small>${escHtml(u.email||fmtPhone(u.contactPhone||u.phone))}</small></div><a href="#don-hang">Đơn hàng của tôi</a>${lsOnline&&lsCloud.user?.admin?`<a href="#quan-ly-don">Quản lý đơn</a>`:""}<button type="button" data-logout>Đăng xuất</button></div></div>`:
   `<a class="login-link" href="#login">👤 Đăng nhập</a>`;
 }

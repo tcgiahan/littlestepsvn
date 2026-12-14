@@ -590,3 +590,16 @@ footer.ls-footer{display:block}
 .ls-admin-product input[type=number]{display:block;width:100%;padding:7px;border:1px solid #d7bdc9;border-radius:7px;font:inherit}
 .ls-admin-product button{justify-self:start}
 .add-btn:disabled,.pd-actions button:disabled{opacity:.48;cursor:not-allowed}
+
+
+/* Keep long account names from shifting the navigation. */
+.site-header { gap: 10px; }
+.site-header nav a, .header-actions { white-space: nowrap; }
+.header-actions { flex-shrink: 0; }
+.acct-btn[data-acct] { display: inline-flex; align-items: center; gap: 6px; }
+.acct-name { max-inline-size: clamp(5ch, 9vw, 10ch); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-info { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 1050px) {
+  .site-header { height: auto; min-height: 78px; flex-wrap: wrap; padding-block: 10px; }
+  .site-header nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: center; }
+}
