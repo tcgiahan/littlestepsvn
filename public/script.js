@@ -140,6 +140,22 @@ render();
 
 /* ----- Thanh tìm kiếm + gợi ý ----- */
 const searchInput=$("searchInput"), suggestBox=$("searchSuggest");
+document.querySelector("#about").addEventListener("click",event=>{
+ const button=event.target.closest("[data-about-age],[data-about-goal]");
+ if(!button)return;
+ selectedAge=button.dataset.aboutAge||"all";
+ selectedGoals.clear();
+ if(button.dataset.aboutGoal)selectedGoals.add(button.dataset.aboutGoal);
+ searchTerm="";
+ searchInput.value="";
+ $("lsPrice").value="all";
+ hideSuggest();
+ document.querySelectorAll("#ageFilters .chip").forEach(chip=>chip.classList.toggle("active",chip.dataset.age===selectedAge));
+ paintGoals();
+ render();
+ location.hash="#explore";
+});
+
 document.querySelector(".catalog-search").addEventListener("click",()=>{
  requestAnimationFrame(()=>{searchInput.focus({preventScroll:true});searchInput.scrollIntoView({block:"center"});});
 });
