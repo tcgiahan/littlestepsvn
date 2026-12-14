@@ -603,3 +603,15 @@ footer.ls-footer{display:block}
   .site-header { height: auto; min-height: 78px; flex-wrap: wrap; padding-block: 10px; }
   .site-header nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: center; }
 }
+
+.core-values-title { color: #27395d; font-size: clamp(24px, 4vw, 34px); margin: 2rem 0 1rem; }
+.voucher-title { color: #302345; font-size: 1.35rem; margin: 1.5rem 0 .55rem; }
+.voucher-row .v-ticket { background: #fff8de; color: #452338; }
+.voucher-row .v-main { background: #fff9ee; color: #452338; }
+.voucher-row .v-text b, .voucher-row .v-text span { color: #54233b; }
+.voucher-row .v-save { background: #8b2450; color: #fff; }
+.voucher-row .ship .v-save { background: #225c46; color: #fff; }
+.quick-categories { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0; }
+.quick-categories .chip { background: #fff7e5; color: #334364; }
+.quick-categories .chip:hover, .quick-categories .chip:focus-visible { background: #334364; color: #fff; }
+.site-header nav .catalog-search { padding-inline: 12px; }

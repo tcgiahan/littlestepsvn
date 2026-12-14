@@ -65,7 +65,7 @@ function lsSkillDetails(p){
 }
 function lsPriceMatches(price){
  const range=document.getElementById("lsPrice").value;
- return range==="all"||(range==="low"&&price<200000)||(range==="mid"&&price>=200000&&price<350000)||(range==="high"&&price>=350000);
+ return range==="all"||(range==="low"&&price<150000)||(range==="mid"&&price>=150000&&price<=200000)||(range==="high"&&price>200000);
 }
 const lsSampleReviews=[
  [10,5,"Minh Anh","Ban đầu mình chỉ bày ba cặp thẻ để bé dễ theo dõi. Sau vài lượt, bé bắt đầu nhớ hình con mèo nằm ở góc nào và còn nhắc mình chờ đến lượt. Khi bé chơi quen, hai mẹ con dùng hình trên thẻ để kể một câu chuyện ngắn."],

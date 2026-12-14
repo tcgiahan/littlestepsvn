@@ -75,7 +75,8 @@ const qtyHtml=q=>`<div class="qty"><button type="button" data-qty="1" aria-label
 /* =====================================================================
    1. DANH SÁCH SẢN PHẨM + BỘ LỌC + TÌM KIẾM
    ===================================================================== */
-let selectedAge="all", selectedGoal="all", searchTerm="";
+let selectedAge="all", searchTerm="";
+const selectedGoals=new Set();
 /* Bỏ dấu tiếng Việt để gõ "luc lac" hay "lục lạc" đều tìm được (giữ nguyên số ký tự để tô đậm đúng chỗ) */
 const plain=s=>[...s].map(ch=>ch.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase()).join("");
 function matchName(name,q){
@@ -95,15 +96,14 @@ function badgeHtml(p,inline=false){   // inline = đặt cạnh tên sản phẩ
 }
 $("lsPrice").addEventListener("change",()=>render());
 function render(){
- // Hộp quà không gắn tag nhưng luôn hiện ở mọi bộ lọc độ tuổi / kỹ năng
- const filtered=products.filter(p=>p.visible!==false&&(p.gift||((selectedAge==="all"||p.age.includes(Number(selectedAge)))&&(selectedGoal==="all"||p.goals.includes(selectedGoal))))&&matchName(p.name,searchTerm)&&lsPriceMatches(p.gift?giftMin():p.price))
+ const filtered=products.filter(p=>p.visible!==false&&(selectedAge==="all"||p.age.includes(Number(selectedAge)))&&(!selectedGoals.size||p.goals.some(goal=>selectedGoals.has(goal)))&&matchName(p.name,searchTerm)&&lsPriceMatches(p.gift?giftMin():p.price))
   .sort((a,b)=>(b.gift?1:0)-(a.gift?1:0));   // hộp quà luôn đứng đầu danh sách
  $("productGrid").innerHTML=filtered.length?filtered.map(p=>`
  <article class="product-card" data-open="${p.id}" tabindex="0" aria-label="Xem chi tiết ${escHtml(p.name)}">${visual(p,"",`<span class="age-label">${lsAgeBadge(p)}</span>${badgeHtml(p)}`)}
  <div class="product-info"><h4>${p.name}</h4><p>${p.desc}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
  <div class="product-buy"><span class="price">${p.gift?(giftMin()?"Từ "+money(giftMin()):"Hết hàng"):money(p.price)}</span><button class="add-btn" ${availableProduct(p)?"":"disabled"} aria-label="Thêm ${escHtml(p.name)} vào giỏ" data-add="${p.id}">＋</button></div></div></article>`).join(""):`<div class="empty-state">${searchTerm.trim()?"Không tìm thấy đồ chơi nào tên giống “"+escHtml(searchTerm.trim())+"”. Ba mẹ thử gõ từ khác nhé! ✨":"Chưa có sản phẩm phù hợp với bộ lọc này. Ba mẹ thử chọn kỹ năng hoặc độ tuổi khác nhé! ✨"}</div>`;
  $("resultCount").textContent=filtered.length+" sản phẩm";
- $("resultText").textContent=selectedAge==="all"&&selectedGoal==="all"&&!searchTerm.trim()?"Những món đồ chơi được chọn lọc cho hành trình lớn khôn.":"Đã lọc theo lựa chọn của ba mẹ.";
+ $("resultText").textContent=selectedAge==="all"&&!selectedGoals.size&&$("lsPrice").value==="all"&&!searchTerm.trim()?"Những món đồ chơi được chọn lọc cho hành trình lớn khôn.":"Đã lọc theo lựa chọn của ba mẹ.";
 }
 // Bấm vào khung sản phẩm -> trang chi tiết; bấm dấu + -> hỏi khắc tên rồi thêm vào giỏ
 $("productGrid").addEventListener("click",e=>{
@@ -117,11 +117,32 @@ $("productGrid").addEventListener("keydown",e=>{
  if(card&&e.target===card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash="#product-"+card.dataset.open;}
 });
 document.querySelectorAll("#ageFilters .chip").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#ageFilters .chip").forEach(x=>x.classList.remove("active"));btn.classList.add("active");selectedAge=btn.dataset.age;render();}));
-document.querySelectorAll("#goalFilters .chip").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#goalFilters .chip").forEach(x=>x.classList.remove("active"));btn.classList.add("active");selectedGoal=btn.dataset.goal;render();}));
+function paintGoals(){
+ document.querySelectorAll("#goalFilters .chip").forEach(btn=>{
+  const active=btn.dataset.goal==="all"?!selectedGoals.size:selectedGoals.has(btn.dataset.goal);
+  btn.classList.toggle("active",active);
+  btn.setAttribute("aria-pressed",String(active));
+ });
+}
+document.querySelectorAll("#goalFilters .chip").forEach(btn=>btn.addEventListener("click",()=>{
+ const goal=btn.dataset.goal;
+ if(goal==="all")selectedGoals.clear();
+ else if(!selectedGoals.delete(goal))selectedGoals.add(goal);
+ paintGoals();render();
+}));
+document.querySelectorAll("[data-quick-goal]").forEach(btn=>btn.addEventListener("click",()=>{
+ selectedGoals.clear();selectedGoals.add(btn.dataset.quickGoal);
+ paintGoals();render();
+ $("productGrid").scrollIntoView({block:"start",behavior:"smooth"});
+}));
+paintGoals();
 render();
 
 /* ----- Thanh tìm kiếm + gợi ý ----- */
 const searchInput=$("searchInput"), suggestBox=$("searchSuggest");
+document.querySelector(".catalog-search").addEventListener("click",()=>{
+ requestAnimationFrame(()=>{searchInput.focus({preventScroll:true});searchInput.scrollIntoView({block:"center"});});
+});
 let suggestIndex=-1, suggestList=[];
 function showSuggest(){
  const q=searchInput.value;
@@ -139,8 +160,9 @@ function hideSuggest(){suggestBox.classList.remove("show");searchInput.setAttrib
 function pickSuggest(i){
  const p=suggestList[i].p;
  searchInput.value=p.name;searchTerm=p.name;
- selectedAge="all";selectedGoal="all";   // bỏ bộ lọc để chắc chắn món vừa chọn hiện ra
- document.querySelectorAll("#ageFilters .chip,#goalFilters .chip").forEach(c=>c.classList.toggle("active",c.dataset.age==="all"||c.dataset.goal==="all"));
+ selectedAge="all";selectedGoals.clear();$("lsPrice").value="all";
+ document.querySelectorAll("#ageFilters .chip").forEach(c=>c.classList.toggle("active",c.dataset.age==="all"));
+ paintGoals();
  render();hideSuggest();
  $("productGrid").scrollIntoView({behavior:"smooth",block:"center"});
 }
@@ -294,6 +316,7 @@ function renderProduct(p){
     <dt>Xuất xứ</dt><dd>${p.origin||"—"}</dd>
     <dt>Trọng lượng</dt><dd>${p.weight||"—"}</dd>
     <dt>Chất liệu</dt><dd>${p.material||"—"}</dd>
+    <dt>Bảo hành</dt><dd>${p.warranty?escHtml(p.warranty):"Liên hệ shop để xác nhận thời hạn"} · <a class="link-btn" href="#bao-hanh">Xem chính sách</a></dd>
    </dl>
    <h3>GIỚI THIỆU SẢN PHẨM</h3>
    <h4>Thành phần</h4><p>${p.contents||""}</p>${lsProductIntro(p)}
@@ -547,7 +570,7 @@ function renderCheckout(){
    <div class="pay-opts">
     <button type="button" class="opt ${payMethod==="cod"?"on":""}" data-pay="cod">💵 Thanh toán khi nhận hàng</button>
     <button type="button" class="opt ${payMethod==="qr"?"on":""}" data-pay="qr">🏦 Chuyển khoản ngân hàng</button>
-    ${lsOnline&&payMethod==="qr"?`<p>Shop sẽ xác nhận tổng tiền và gửi thông tin chuyển khoản sau khi nhận đơn.</p>`:""}
+    ${lsOnline&&payMethod==="qr"?`<p>Sau khi đặt hàng, đơn sẽ ở trạng thái chờ shop xác nhận. Shop sẽ gửi thông tin chuyển khoản trước khi ba mẹ thanh toán.</p>`:""}
    </div>
    <div class="ck-summary">
     <div><span>Tổng tiền hàng</span><span>${money(s.sub)}</span></div>

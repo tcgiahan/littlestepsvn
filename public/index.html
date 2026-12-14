@@ -9,12 +9,12 @@
   <title>Little Steps - Đồ chơi phát triển cùng bé</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=account-layout-1">
+  <link rel="stylesheet" href="style.css?v=feedback-1">
 </head>
 <body>
   <header class="site-header">
     <a class="logo" href="#"><span class="ls-footprints" aria-hidden="true"><i></i><i></i></span> little<span>steps</span></a>
-    <nav><a href="#about">Về Little Steps</a><a href="#explore">Khám phá đồ chơi</a><a href="#cam-nang">Blog</a><a href="#khac-ten">Khắc tên</a><a href="#danh-gia">Đánh giá</a></nav>
+    <nav><a href="#about">Về Little Steps</a><a href="#explore">Khám phá đồ chơi</a><a href="#explore" class="catalog-search" aria-label="Tìm kiếm đồ chơi">🔍</a><a href="#cam-nang">Blog</a><a href="#khac-ten">Khắc tên</a><a href="#danh-gia">Đánh giá</a></nav>
     <div class="header-actions">
       <button class="cart" id="cartButton">Giỏ hàng <span id="cartCount">0</span></button>
       <div id="authArea"></div>
@@ -29,6 +29,7 @@
         <a class="ls-about-cta" href="#explore">Tìm đồ chơi cho bé <span aria-hidden="true">→</span></a>
         <p class="ls-about-hint">Bé thích khám phá màu sắc và chất liệu? Thử nhóm <b>Giác quan</b>. Nếu bé thích ghép hình hoặc tìm cặp, hãy xem nhóm <b>Tư duy logic</b> và <b>Trí nhớ</b>.</p>
       </div>
+<h3 class="core-values-title">Giá trị cốt lõi</h3>
 <div class="promise-grid">
         <article><b>Meaningful Play <i class="hearts" aria-hidden="true">💕</i> Vui chơi có ý nghĩa</b><p>Mỗi sản phẩm và hoạt động đều hướng đến việc tạo ra trải nghiệm khám phá tích cực, thay vì chỉ mang tính giải trí thụ động.</p></article>
         <article><b>Child-Centered <i class="hearts" aria-hidden="true">💕</i> Lấy trẻ làm trung tâm</b><p>Tôn trọng sự khác biệt về độ tuổi, sở thích và nhịp độ phát triển của mỗi trẻ.</p></article>
@@ -117,6 +118,7 @@
           </g>
         </symbol>
       </svg>
+      <h3 class="voucher-title">Voucher ưu đãi</h3>
       <div class="voucher-row">
         <div class="voucher"><div class="v-ticket">
           <div class="v-stub"></div><div class="v-cut"></div>
@@ -133,7 +135,7 @@
       </div>
       <div class="filter-panel">
         <div class="filter-group">
-          <div class="filter-title"><span class="step">01</span><div><b>Độ tuổi của bé</b><small>Chọn giai đoạn phát triển</small></div></div>
+          <div class="filter-title"><span class="step">01</span><div><b>Độ tuổi của bé</b><small>Tìm đồ chơi phù hợp với giai đoạn phát triển của bé</small></div></div>
           <div class="chip-row" id="ageFilters">
             <button class="chip active" data-age="all">Tất cả</button>
             <button class="chip" data-age="1">0–1 tuổi</button>
@@ -144,7 +146,7 @@
         </div>
         <div class="filter-divider"></div>
         <div class="filter-group">
-          <div class="filter-title"><span class="step pink">02</span><div><b>Loại đồ chơi ba mẹ muốn chọn</b><small>Kỹ năng cho bé</small></div></div>
+          <div class="filter-title"><span class="step pink">02</span><div><b>Kỹ năng phát triển</b><small>Có thể chọn nhiều kỹ năng cùng lúc</small></div></div>
           <div class="chip-row" id="goalFilters">
             <button class="chip goal-chip active" data-goal="all">Tất cả kỹ năng</button>
             <button class="chip goal-chip" data-goal="memory">🧠 Trí nhớ</button>
@@ -156,7 +158,12 @@
         </div>
       </div>
 
-      <label class="ls-price-filter">Khoảng giá <select id="lsPrice"><option value="all">Tất cả</option><option value="low">Dưới 200.000đ</option><option value="mid">200.000đ đến dưới 350.000đ</option><option value="high">Từ 350.000đ</option></select></label><div class="results-head"><div><h3>Gợi ý dành cho bé <span>✧</span></h3><p id="resultText">Những món đồ chơi được chọn lọc cho hành trình lớn khôn.</p></div><span class="result-count" id="resultCount">4 sản phẩm</span></div>
+      <div class="quick-categories" aria-label="Gợi ý theo cách chơi">
+        <button type="button" class="chip" data-quick-goal="memory">Lật thẻ và tìm cặp</button>
+        <button type="button" class="chip" data-quick-goal="logic">Xếp hình và ghép khối</button>
+        <button type="button" class="chip" data-quick-goal="sensory">Chạm và khám phá màu sắc</button>
+      </div>
+      <label class="ls-price-filter">Khoảng giá <select id="lsPrice"><option value="all">Tất cả</option><option value="low">Dưới 150.000đ</option><option value="mid">150.000đ – 200.000đ</option><option value="high">Trên 200.000đ</option></select></label><div class="results-head"><div><h3>Gợi ý dành cho bé <span>✧</span></h3><p id="resultText">Những món đồ chơi được chọn lọc cho hành trình lớn khôn.</p></div><span class="result-count" id="resultCount">4 sản phẩm</span></div>
       <div class="product-grid" id="productGrid"></div>
     </section>
 
@@ -258,16 +265,15 @@
 <section class="shop-page" id="danh-gia" hidden></section><section class="shop-page" id="quan-ly-don" hidden></section><section class="shop-page" id="don-hang" hidden></section>    <section class="shop-page ls-warranty" id="bao-hanh" hidden aria-labelledby="ls-warranty-title">
       <div class="box pd-section">
         <h2 id="ls-warranty-title">Chính sách bảo hành</h2>
-        <p>Phần dưới đây là quy trình tiếp nhận dự kiến của Little Steps. Thời hạn, phạm vi và điều kiện bảo hành sẽ được công bố theo từng sản phẩm trước khi bán.</p>
-        <h3>Khi nào nên liên hệ?</h3>
+        <h3>Điều kiện bảo hành</h3>
+        <p>Phạm vi và thời hạn áp dụng được xác nhận theo từng sản phẩm và đơn hàng.</p>
         <p>Hãy liên hệ khi sản phẩm có dấu hiệu lỗi trong quá trình sử dụng theo hướng dẫn. Nếu phát hiện thiếu chi tiết, giao nhầm hàng hoặc hư hỏng lúc mở kiện, gửi thông tin để Little Steps kiểm tra và hướng dẫn xử lý theo tình trạng đơn.</p>
-        <h3>Gửi yêu cầu như thế nào?</h3>
+        <h3>Hướng dẫn gửi yêu cầu</h3>
         <ol>
           <li>Mở <a href="#don-hang">Đơn hàng của tôi</a> để lấy mã đơn, hoặc dùng thông tin xác nhận mua hàng.</li>
           <li>Qua kênh bán hàng đã dùng để đặt mua, gửi mã đơn, tên sản phẩm và mô tả lỗi. Nếu có thể, đính kèm ảnh hoặc video cho thấy tình trạng của món đồ chơi.</li>
           <li>Little Steps sẽ xác nhận đã tiếp nhận và hướng dẫn bước tiếp theo. Nếu cần gửi sản phẩm để kiểm tra, cửa hàng sẽ thông báo cách bàn giao, thời gian dự kiến và phương án xử lý áp dụng cho đơn.</li>
         </ol>
-        <h3>Nếu đồ chơi có dấu hiệu mất an toàn</h3>
         <p>Ngừng cho bé sử dụng ngay nếu đồ chơi bị vỡ, có cạnh sắc, lộ phần ruột hoặc có chi tiết rời. Cất sản phẩm ngoài tầm tay trẻ và gửi ảnh tình trạng cho cửa hàng.</p>
       </div>
     </section>
@@ -389,7 +395,7 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="products.js"></script>
-  <script src="shop-client.js?v=admin-products-1"></script><script src="additions.js?v=admin-products-1"></script><script src="script.js?v=account-layout-1"></script>
+  <script src="shop-client.js?v=admin-products-1"></script><script src="additions.js?v=feedback-1"></script><script src="script.js?v=feedback-1"></script>
   <button class="ls-chat-toggle" id="lsChatToggle" type="button" aria-expanded="false" aria-controls="lsChat">Hỏi Little Steps</button>
   <section class="ls-chat" id="lsChat" hidden aria-labelledby="lsChatTitle">
     <header><h2 id="lsChatTitle">Hỏi Little Steps</h2><button type="button" id="lsChatClose" aria-label="Đóng hộp chat">×</button></header>
