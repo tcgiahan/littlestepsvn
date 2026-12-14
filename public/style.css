@@ -630,3 +630,37 @@ footer.ls-footer{display:block}
 @media (max-width: 650px) {
   .header-actions .catalog-search { width: 34px; height: 34px; }
 }
+
+/* About page cards share the same white surface and spacing. */
+#about .promise-grid,
+#about .ls-about-steps ol {
+  max-width: 70rem;
+  margin-inline: auto;
+  gap: clamp(12px, 2vw, 22px);
+}
+
+#about .promise-grid article,
+#about .ls-about-steps li {
+  background: #fff;
+  border: 1px solid #f0e5ec;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(58, 32, 56, .11);
+  padding: clamp(18px, 3vw, 28px);
+}
+
+#about .promise-grid article {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  transform: none;
+}
+
+#about .promise-grid b { text-align: left; }
+#about .promise-grid p { margin: 8px 0 0; }
+#about .ls-guide article a { margin-block-start: auto; padding-block-start: 12px; }
+#about .ls-guide h3,
+#about .ls-about-steps h3 { margin-bottom: 16px; }
+
+@media (min-width: 671px) and (max-width: 850px) {
+  #about .ls-about-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
