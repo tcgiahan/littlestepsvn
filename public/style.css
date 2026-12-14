@@ -738,7 +738,7 @@ footer.ls-footer{display:block}
 }
 .brick-wrap { max-width: 72rem; margin-inline: auto; }
 #about h2, #about h3, #about article b, .brick-step-number, #about ol b {
-  font-family: Fredoka, Nunito, sans-serif;
+  font-family: Nunito, sans-serif;
   font-weight: 700;
   color: var(--ink);
 }
@@ -756,7 +756,7 @@ footer.ls-footer{display:block}
   border-radius: 30px;
   font-size: 12px;
 }
-#about .brick-hero h2 { font-size: clamp(35px, 5.15vw, 66px); letter-spacing: normal; line-height: 1.09; margin: 20px 0; }
+#about .brick-hero h2 { font-size: clamp(34px, 4.55vw, 60px); font-weight: 900; letter-spacing: normal; line-height: 1.2; margin: 20px 0; }
 #about .brick-hero h2 em {
   color: var(--ink);
   background: var(--yellow);
