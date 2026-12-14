@@ -9,8 +9,12 @@ async function lsApi(path,body){
  return data;
 }
 async function lsCloudRefresh(){
- const [publicReviews,orders,mine]=await Promise.all([lsApi("reviews"),lsCloud.user?lsApi("orders"):[],lsCloud.user?lsApi("my-reviews"):[]]);
- Object.assign(lsCloud,{reviews:publicReviews,orders,mine,error:false});
+ const [reviews,orders,mine]=await Promise.allSettled([lsApi("reviews"),lsCloud.user?lsApi("orders"):[],lsCloud.user?lsApi("my-reviews"):[]]);
+ lsCloud.reviewError=reviews.status==="rejected";
+ if(reviews.status==="fulfilled")lsCloud.reviews=reviews.value;
+ if(orders.status==="fulfilled")lsCloud.orders=orders.value;
+ if(mine.status==="fulfilled")lsCloud.mine=mine.value;
+ lsCloud.error=[reviews,orders,mine].some(result=>result.status==="rejected");
 }
 function lsApplyCatalog(records){
  for(const {id,price,inStock,visible} of records){
@@ -38,7 +42,9 @@ async function lsAdminProducts(){
 }
 async function lsCloudStart(){
  try{
-  const [session,catalog]=await Promise.all([lsApi("session"),lsApi("catalog")]); lsCloud.user=session.user; lsCloud.demoPhone=session.demoPhone===true; lsApplyCatalog(catalog);
+  const [session,catalog]=await Promise.allSettled([lsApi("session"),lsApi("catalog")]);
+  if(session.status==="fulfilled"){lsCloud.user=session.value.user;lsCloud.demoPhone=session.value.demoPhone===true;}
+  if(catalog.status==="fulfilled")lsApplyCatalog(catalog.value);
   await lsCloudRefresh();
  }catch{
   lsCloud.error=true;

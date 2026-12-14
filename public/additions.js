@@ -88,7 +88,7 @@ function lsSampleReviewSection(id){
   '<p>'+escHtml(text)+'</p><small>Đánh giá minh họa</small></article>').join("")+'</section>';
 }
 function lsReviewEntries(id){
- return (lsOnline?lsCloud.reviews:lsRead("lsProductReviews",[])).filter(entry=>id==null?entry.productId!==0:entry.productId===id);
+ return (lsOnline?lsCloud.reviews:lsRead("lsProductReviews",[])).filter(entry=>id==null?Number(entry.productId)!==0:Number(entry.productId)===Number(id));
 }
 function lsPurchased(user,product){
  if(!user||!product)return false;
@@ -101,8 +101,22 @@ function lsReviews(id){
  return items.length?items.map(review=>{
   const product=findProduct(review.productId);
   const productLink=!id&&product?'<a href="#product-'+product.id+'">'+escHtml(product.name)+'</a> ':"";
-  return '<article class="ls-review">'+productLink+'<b>'+escHtml(review.name)+' · '+review.stars+'/5 sao</b><p class="ls-review-text">'+escHtml(review.text)+'</p></article>';
+  const name=review.name||"Phụ huynh Little Steps";
+  const date=review.updated||review.date;
+  const time=date&&Number.isFinite(Date.parse(date))?'<time datetime="'+escHtml(new Date(date).toISOString())+'">'+new Date(date).toLocaleDateString("vi-VN")+'</time>':"";
+  return '<article class="ls-review ls-customer-review"><div class="review-person"><span class="review-avatar" aria-hidden="true">'+escHtml(name.trim().charAt(0).toUpperCase())+'</span><div><b>'+escHtml(name)+'</b>'+productLink+'</div></div><div class="review-meta">'+starsHtml(Number(review.stars))+time+'</div><p class="ls-review-text">'+escHtml(review.text)+'</p></article>';
  }).join(""):'<p>Chưa có nhận xét.</p>';
+}
+function lsProductGallery(p){
+ const alternates={
+  9:["images/khac-ten-nong-trai.png","Nông trại xếp tầng có khắc tên - ảnh minh họa"],
+  10:["images/khac-ten-the.png","Thẻ lật tìm bạn có khắc tên - ảnh minh họa"],
+  5:["images/khac-ten-thap.png","Tháp gỗ có khắc tên - ảnh minh họa"]
+ };
+ if(!p.img||!alternates[p.id])return "";
+ return '<div class="pd-gallery" role="group" aria-label="Ảnh sản phẩm">'+[[p.img,p.name],alternates[p.id]].map(([image,label],i)=>
+  '<button type="button" data-gallery-photo="'+image+'" data-gallery-label="'+escHtml(label)+'" aria-pressed="'+!i+'" aria-label="'+escHtml(label)+'"><img src="'+image+'" alt="" width="66" height="56"></button>'
+ ).join("")+'</div>';
 }
 function lsReviewComposer(selectedId){
  const user=currentUser();
@@ -191,7 +205,7 @@ function lsSaveOrder(user,code,total,method,items){
 }
 function lsRenderPage(id,selectedId){
  if(id==="danh-gia"){
-  document.getElementById(id).innerHTML='<div class="box pd-section"><h2>Đánh giá sản phẩm</h2><section class="ls-review-composer" aria-labelledby="ls-review-title"><h3 id="ls-review-title">Viết đánh giá</h3>'+lsReviewComposer(selectedId)+'</section><h3>Nhận xét của khách hàng</h3>'+lsReviews()+lsShopReviewSection()+lsSampleReviewSection()+'<a href="#explore">Khám phá đồ chơi →</a></div>';
+  document.getElementById(id).innerHTML='<div class="box pd-section"><h2>Đánh giá sản phẩm</h2><section class="ls-review-composer" aria-labelledby="ls-review-title"><h3 id="ls-review-title">Viết đánh giá</h3>'+lsReviewComposer(selectedId)+'</section><h3>Nhận xét của khách hàng</h3>'+(lsOnline&&lsCloud.reviewError?'<p>Chưa tải được đánh giá. Ba mẹ thử tải lại trang nhé.</p>':lsReviews())+lsShopReviewSection()+lsSampleReviewSection()+'<a href="#explore">Khám phá đồ chơi →</a></div>';
  }
  if(id==="don-hang"){
   const user=currentUser();

@@ -51,7 +51,6 @@ const availableProduct=p=>p&&p.visible!==false&&p.inStock!==false;
 const giftChoices=()=>products.filter(p=>!p.gift&&availableProduct(p));
 const giftMin=()=>giftChoices().length?Math.min(...giftChoices().map(p=>p.price)):0;
 const shipFee=(zone,grams)=>zone.base+Math.ceil(Math.max(0,grams-500)/500)*zone.step;
-const MIN_SHIP=SHIP_ZONES.local.base;
 // Thông tin nhận tiền (VietQR) - THAY bằng tài khoản thật của shop
 const BANK_ID="MB", ACCOUNT_NO="0123456789", ACCOUNT_NAME="LITTLE STEPS";
 
@@ -298,7 +297,10 @@ function renderProduct(p){
  $("product").innerHTML=`<div class="shop-wrap">
   <nav class="box crumbs" aria-label="Đường dẫn"><a href="#">Trang chủ</a> › <a href="#explore">Khám phá đồ chơi</a> › <span>${p.name}</span></nav>
   <div class="box pd-main">
-   <div class="pd-media">${visual(p,"pd-img",`<span class="age-label">${lsAgeBadge(p)}</span>`)}</div>
+   <div class="pd-media">
+    ${visual(p,"pd-img",`<span class="age-label">${lsAgeBadge(p)}</span>`)}
+    ${lsProductGallery(p)}
+   </div>
    <div class="pd-info">
     <h1>${p.name}${badgeHtml(p,true)}</h1>
     <hr>
@@ -307,7 +309,7 @@ function renderProduct(p){
      <span class="sep"></span><span><b>${total}</b> Đánh giá</span>
     </div>
     <div class="pd-price" id="pdPrice">${p.gift?giftPriceHtml():money(p.price)}</div>
-    <div class="pd-row"><span class="pd-label">Vận chuyển</span><div>🚚 Giao từ Bình Thạnh, TP.HCM · Phí vận chuyển từ ${money(MIN_SHIP)}<small> · Tính theo địa chỉ nhận &amp; khối lượng đơn hàng. Giảm đến 30.000đ với voucher vận chuyển cho đơn từ 150.000đ</small></div></div>
+    <div class="pd-row"><span class="pd-label">Vận chuyển</span><div>🚚 Giao từ Bình Thạnh, TP.HCM<small> · Phí vận chuyển tính theo địa chỉ nhận hàng và khối lượng đơn. Giảm đến 30.000đ với voucher vận chuyển cho đơn từ 150.000đ</small></div></div>
     ${p.gift?`<div class="pd-row"><span class="pd-label">Hộp quà</span><div>🎀 Chọn giấy gói, khắc tên &amp; thiệp cho bé sau khi bấm Thêm vào giỏ hàng / Mua ngay</div></div>`:
     `<div class="pd-row"><span class="pd-label">Khắc tên bé</span><div class="pd-opts">
      <button type="button" class="opt ${pd.engraveOn?"":"on"}" data-engrave="0">Không khắc tên</button><button type="button" class="opt ${pd.engraveOn?"on":""}" data-engrave="1">Khắc tên (+${money(ENGRAVE_FEE)})</button>
@@ -331,6 +333,7 @@ function renderProduct(p){
     <dt>Kỹ năng phát triển</dt><dd><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></dd>
     <dt>Xuất xứ</dt><dd>${p.origin||"—"}</dd>
     <dt>Trọng lượng</dt><dd>${p.weight||"—"}</dd>
+    <dt>Kích thước</dt><dd>${p.dimensions?escHtml(p.dimensions):"Chưa có số đo. Liên hệ shop để xác nhận."}</dd>
     <dt>Chất liệu</dt><dd>${p.material||"—"}</dd>
     <dt>Bảo hành</dt><dd>${p.warranty?escHtml(p.warranty):"Liên hệ shop để xác nhận thời hạn"} · <a class="link-btn" href="#bao-hanh">Xem chính sách</a></dd>
    </dl>
@@ -342,8 +345,9 @@ function renderProduct(p){
   </div>`}
   <div class="box pd-section">
    ${lsSafety(p)}<h3>ĐÁNH GIÁ SẢN PHẨM</h3>
+   ${lsOnline&&lsCloud.reviewError?"<p>Chưa tải được đánh giá. Ba mẹ thử tải lại trang nhé.</p>":""}
    <div class="rv">
-    <div class="rv-score"><div><b>${avg.toFixed(1)}</b> trên 5</div>${starsHtml(avg)}<small>${total} lượt đánh giá</small></div>
+    <div class="rv-score"><div><b>${total?avg.toFixed(1):"Chưa có điểm"}</b>${total?" trên 5":""}</div>${starsHtml(avg)}<small>${total} lượt đánh giá</small></div>
     <div class="rv-bars">${[5,4,3,2,1].map((s,i)=>`<div class="rv-bar"><span>${s} ★</span><i><em style="width:${total?r[i]/total*100:0}%"></em></i><span>${r[i]}</span></div>`).join("")}</div>
    </div> ${lsReviews(p.id)} ${lsReviewForm(p)} ${lsSampleReviewSection(p.id)}
   </div> ${lsRelated(p)}
@@ -357,6 +361,15 @@ function pdEngraveValue(){
 }
 $("product").addEventListener("click",e=>{
  const p=findProduct(pd.id);if(!p)return;
+ const photo=e.target.closest("[data-gallery-photo]");
+ if(photo){
+  const img=$("product").querySelector(".pd-img img");
+  if(img){
+   img.src=photo.dataset.galleryPhoto;img.alt=photo.dataset.galleryLabel;
+   $("product").querySelectorAll("[data-gallery-photo]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn===photo)));
+  }
+  return;
+ }
  const eg=e.target.closest("[data-engrave]");
  if(eg){pd.engraveOn=eg.dataset.engrave==="1";renderProduct(p);if(pd.engraveOn)$("pdEngrave").focus();return;}
  const q=e.target.closest("[data-qty]");
@@ -486,7 +499,7 @@ function renderCartPage(){
     <span class="cl-sum">${money(unitPrice(it)*it.qty)}</span>
     <button type="button" class="link-btn" data-remove>Xóa</button>
    </div>`;}).join("")}
-   <div class="cart-ship-note">🚚 Phí vận chuyển từ ${money(MIN_SHIP)}, tính theo địa chỉ &amp; khối lượng ở bước thanh toán &nbsp;·&nbsp; 🎀 Voucher đã lưu sẽ được chọn ở bước thanh toán</div>
+   <div class="cart-ship-note">🚚 Phí vận chuyển tính theo địa chỉ nhận hàng và khối lượng ở bước thanh toán &nbsp;·&nbsp; 🎀 Voucher đã lưu sẽ được chọn ở bước thanh toán</div>
   </div>
   <div class="box cart-bar">
    <label class="ck"><input type="checkbox" data-all ${all?"checked":""}> Chọn tất cả (${cartItems.length})</label>

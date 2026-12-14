@@ -9,7 +9,7 @@
   <title>Little Steps - Đồ chơi phát triển cùng bé</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=brick-nunito-1">
+  <link rel="stylesheet" href="style.css?v=review-gallery-1">
 </head>
 <body>
   <header class="site-header">
@@ -43,10 +43,11 @@
         <div class="brick-wrap">
           <h3 id="brick-picker-title">Bé nhà bạn mấy tuổi?</h3>
           <div class="brick-picks" aria-label="Chọn theo độ tuổi">
-            <button type="button" class="brick-pick" data-about-age="1">0–1 tuổi</button>
-            <button type="button" class="brick-pick" data-about-age="2">1–2 tuổi</button>
-            <button type="button" class="brick-pick" data-about-age="3">2–3 tuổi</button>
-            <button type="button" class="brick-pick" data-about-age="4">4–5 tuổi</button>
+            <button type="button" class="brick-pick" data-about-age="1">0-1 tuổi</button>
+            <button type="button" class="brick-pick" data-about-age="2">1-2 tuổi</button>
+            <button type="button" class="brick-pick" data-about-age="3">2-3 tuổi</button>
+            <button type="button" class="brick-pick" data-about-age="5">3-4 tuổi</button>
+            <button type="button" class="brick-pick" data-about-age="4">4-5 tuổi</button>
           </div>
           <p>Hoặc chọn kỹ năng muốn bé luyện</p>
           <div class="brick-picks brick-skills" aria-label="Chọn theo kỹ năng">
@@ -81,7 +82,7 @@
       </section>
       <section class="ls-guide brick-band" aria-labelledby="ls-guide-title">
         <div class="brick-wrap">
-        <h3 id="ls-guide-title">Cẩm nang chơi cùng bé</h3>
+        <h3 id="ls-guide-title">Blog chơi cùng bé</h3>
         <div class="promise-grid">
           <article>
             <div class="brick-guide-image"><img src="images/the-lat-tim-ban.png" alt="Thẻ lật tìm bạn" width="250" height="160" loading="lazy"></div>
@@ -108,7 +109,7 @@
             <a href="#product-106">Xem bộ ghép hình vườn rau →</a>
           </article>
         </div>
-      <p><a href="#cam-nang">Xem tất cả bài cẩm nang →</a> · <a href="#danh-gia">Xem đánh giá →</a></p>
+      <p><a href="#cam-nang">Xem tất cả bài blog →</a> · <a href="#danh-gia">Xem đánh giá →</a></p>
       <p class="safety-note">* Độ tuổi chỉ mang tính tham khảo. Ba mẹ luôn kiểm tra hướng dẫn và cảnh báo an toàn của từng sản phẩm, đặc biệt với trẻ dưới 3 tuổi.</p>
         </div>
       </section>
@@ -180,10 +181,11 @@
           <div class="filter-title"><span class="step">01</span><div><b>Độ tuổi của bé</b><small>Tìm đồ chơi phù hợp với giai đoạn phát triển của bé</small></div></div>
           <div class="chip-row" id="ageFilters">
             <button class="chip active" data-age="all">Tất cả</button>
-            <button class="chip" data-age="1">0–1 tuổi</button>
-            <button class="chip" data-age="2">1–2 tuổi</button>
-            <button class="chip" data-age="3">2–3 tuổi</button>
-            <button class="chip" data-age="4">4–5 tuổi</button>
+            <button class="chip" data-age="1">0-1 tuổi</button>
+            <button class="chip" data-age="2">1-2 tuổi</button>
+            <button class="chip" data-age="3">2-3 tuổi</button>
+            <button class="chip" data-age="5">3-4 tuổi</button>
+            <button class="chip" data-age="4">4-5 tuổi</button>
           </div>
         </div>
         <div class="filter-divider"></div>
@@ -333,7 +335,7 @@
     </div>
     <div class="ls-footer-column">
       <h2>Khám phá Little Steps</h2>
-      <a href="#">Trang chủ</a><a href="#explore">Khám phá đồ chơi</a><a href="#cam-nang">Cẩm nang chơi cùng bé</a><a href="#khac-ten">Mẫu khắc tên</a><a href="#danh-gia">Đánh giá sản phẩm</a><a href="#about">Về Little Steps</a>
+      <a href="#">Trang chủ</a><a href="#explore">Khám phá đồ chơi</a><a href="#cam-nang">Blog chơi cùng bé</a><a href="#khac-ten">Mẫu khắc tên</a><a href="#danh-gia">Đánh giá sản phẩm</a><a href="#about">Về Little Steps</a>
     </div>
     <div class="ls-footer-column">
       <h2>Hỗ trợ mua hàng</h2>
@@ -436,8 +438,8 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="products.js"></script>
-  <script src="shop-client.js?v=admin-products-1"></script><script src="additions.js?v=feedback-1"></script><script src="script.js?v=brick-about-1"></script>
+  <script src="products.js?v=review-gallery-1"></script>
+  <script src="shop-client.js?v=review-gallery-1"></script><script src="additions.js?v=review-gallery-1"></script><script src="script.js?v=review-gallery-1"></script>
   <button class="ls-chat-toggle" id="lsChatToggle" type="button" aria-expanded="false" aria-controls="lsChat">Hỏi Little Steps</button>
   <section class="ls-chat" id="lsChat" hidden aria-labelledby="lsChatTitle">
     <header><h2 id="lsChatTitle">Hỏi Little Steps</h2><button type="button" id="lsChatClose" aria-label="Đóng hộp chat">×</button></header>
