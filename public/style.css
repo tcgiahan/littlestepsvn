@@ -614,4 +614,19 @@ footer.ls-footer{display:block}
 .quick-categories { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0; }
 .quick-categories .chip { background: #fff7e5; color: #334364; }
 .quick-categories .chip:hover, .quick-categories .chip:focus-visible { background: #334364; color: #fff; }
-.site-header nav .catalog-search { padding-inline: 12px; }
+.header-actions .catalog-search {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: #161616;
+  box-shadow: 0 4px 12px #0B5E8A30;
+}
+.header-actions .catalog-search:hover,
+.header-actions .catalog-search:focus-visible { background: #fff0f6; }
+@media (max-width: 650px) {
+  .header-actions .catalog-search { width: 34px; height: 34px; }
+}
